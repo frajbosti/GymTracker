@@ -26,20 +26,21 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Frontend
 
-- [ ] **5. API klic** – tip `TrainingSummaryData` in metoda `summary(signal)` s preverjanjem odgovora.
+- [x] **5. API klic** – tip `TrainingSummaryData` in metoda `summary(signal)` s preverjanjem odgovora.
   - Datoteke: `frontend/src/api/progress.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run typecheck -w frontend`
 
-- [ ] **6. Komponenta `TrainingSummary` s testom** – razdelek »Training summary«: nalaganje, napaka s ponovnim poskusom, prazno stanje »No completed workouts yet«, skupno število in tabela 8 tednov (plan, točka 4). Test pokrije vsa štiri stanja.
+- [x] **6. Komponenta `TrainingSummary` s testom** – razdelek »Training summary«: nalaganje, napaka s ponovnim poskusom, prazno stanje »No completed workouts yet«, skupno število in tabela 8 tednov (plan, točka 4). Test pokrije vsa štiri stanja.
   - Datoteke: `frontend/src/components/TrainingSummary.tsx`, `frontend/src/components/TrainingSummary.test.tsx`
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- TrainingSummary`
 
-- [ ] **7. Prikaz na strani Progress** – komponento dodamo pod `PersonalProgress`; trenerjev pogled člana in graf ostaneta nespremenjena.
+- [x] **7. Prikaz na strani Progress** – komponento dodamo pod `PersonalProgress`; trenerjev pogled člana in graf ostaneta nespremenjena.
   - Datoteke: `frontend/src/components/Workspace.tsx`
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend`; ročno v `npm run dev` odpri stran Progress
+  - Opomba: testi uspejo; ročni pregled strani še ni opravljen.
 
 ## Zaključek
 
