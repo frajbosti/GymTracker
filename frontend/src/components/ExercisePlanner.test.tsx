@@ -169,3 +169,71 @@ it('can replace a planned catalog selection and persist the new exercise ID', as
   expect(await screen.findByRole('heading', { name: 'Press' })).toBeTruthy();
   expect(JSON.parse(fetch.mock.calls.at(-1)?.[1].body)).toMatchObject({ exerciseId: press.id });
 });
+
+const fly = { ...squat, id: 'fly', name: 'Cable fly', muscleGroup: 'Chest', equipment: 'Cable' };
+const curl = { ...squat, id: 'curl', name: 'Curl', muscleGroup: 'Arms', equipment: 'Dumbbell' };
+const filterCatalog = [squat, press, fly, curl];
+const choices = () => Array.from((screen.getByLabelText('Exercise') as HTMLSelectElement).options).slice(1).map(option => option.text);
+const optionsOf = (label: string) => Array.from((screen.getByLabelText(label) as HTMLSelectElement).options).map(option => option.text);
+async function openFilters(catalog = filterCatalog) { const view = await open([], catalog); click('Add exercise'); return view; }
+
+it('shows all filters above the exercise choice with the default option All', async () => {
+  await openFilters();
+  expect((screen.getByLabelText('Search') as HTMLInputElement).value).toBe('');
+  expect((screen.getByLabelText('Muscle group') as HTMLSelectElement).value).toBe('');
+  expect((screen.getByLabelText('Equipment') as HTMLSelectElement).value).toBe('');
+  expect(choices()).toEqual(['Squat · Legs · Barbell', 'Press · Chest · Barbell', 'Cable fly · Chest · Cable', 'Curl · Arms · Dumbbell']);
+  expect(screen.queryByText('No exercises match the filters')).toBeNull();
+});
+it('lists unique muscle groups and equipment in alphabetical order', async () => {
+  await openFilters([squat, press, fly, curl, { ...curl, id: 'curl-2', name: 'Hammer curl' }]);
+  expect(optionsOf('Muscle group')).toEqual(['All', 'Arms', 'Chest', 'Legs']);
+  expect(optionsOf('Equipment')).toEqual(['All', 'Barbell', 'Cable', 'Dumbbell']);
+});
+it('narrows the exercise choice by search regardless of letter case', async () => {
+  await openFilters();
+  change('Search', 'PRESS'); expect(choices()).toEqual(['Press · Chest · Barbell']);
+  change('Search', 'c'); expect(choices()).toEqual(['Cable fly · Chest · Cable', 'Curl · Arms · Dumbbell']);
+  change('Search', 'chest'); expect(choices()).toEqual([]);
+  change('Search', ''); expect(choices()).toHaveLength(4);
+});
+it('narrows the exercise choice by muscle group and equipment and combines all three filters', async () => {
+  await openFilters();
+  change('Muscle group', 'Chest'); expect(choices()).toEqual(['Press · Chest · Barbell', 'Cable fly · Chest · Cable']);
+  change('Equipment', 'Cable'); expect(choices()).toEqual(['Cable fly · Chest · Cable']);
+  change('Equipment', 'Barbell'); expect(choices()).toEqual(['Press · Chest · Barbell']);
+  change('Search', 'fly'); expect(screen.getByText('No exercises match the filters')).toBeTruthy(); expect(choices()).toEqual([]);
+});
+it('shows a message when nothing matches and Clear filters restores the full list', async () => {
+  await openFilters();
+  change('Search', 'deadlift'); change('Muscle group', 'Legs');
+  expect(screen.getByText('No exercises match the filters')).toBeTruthy(); expect(choices()).toEqual([]);
+  expect(screen.queryByRole('alert')).toBeNull();
+  click('Clear filters');
+  expect((screen.getByLabelText('Search') as HTMLInputElement).value).toBe('');
+  expect((screen.getByLabelText('Muscle group') as HTMLSelectElement).value).toBe('');
+  expect((screen.getByLabelText('Equipment') as HTMLSelectElement).value).toBe('');
+  expect(screen.queryByText('No exercises match the filters')).toBeNull(); expect(choices()).toHaveLength(4);
+});
+it('starts with cleared filters every time the form is opened', async () => {
+  await openFilters();
+  change('Search', 'curl'); change('Equipment', 'Dumbbell'); click('Cancel'); click('Add exercise');
+  expect((screen.getByLabelText('Search') as HTMLInputElement).value).toBe('');
+  expect((screen.getByLabelText('Equipment') as HTMLSelectElement).value).toBe('');
+  expect(choices()).toHaveLength(4);
+});
+it('keeps the selected exercise in the list and saves it although the filters no longer match it', async () => {
+  const { fetch } = await openFilters();
+  change('Exercise', squat.id); change('Muscle group', 'Chest');
+  expect(choices()).toEqual(['Squat · Legs · Barbell', 'Press · Chest · Barbell', 'Cable fly · Chest · Cable']);
+  expect((screen.getByLabelText('Exercise') as HTMLSelectElement).value).toBe(squat.id);
+  fetch.mockResolvedValueOnce(ok({ exercise: first })); click('Save exercise');
+  expect(await screen.findByText('Exercise saved.')).toBeTruthy();
+  expect(JSON.parse(fetch.mock.calls.at(-1)?.[1].body)).toMatchObject({ exerciseId: squat.id });
+});
+it('filters the loaded catalog without sending further requests', async () => {
+  const { fetch } = await openFilters();
+  const calls = fetch.mock.calls.length;
+  change('Search', 'cur'); change('Muscle group', 'Arms'); change('Equipment', 'Dumbbell'); click('Clear filters');
+  expect(fetch).toHaveBeenCalledTimes(calls);
+});

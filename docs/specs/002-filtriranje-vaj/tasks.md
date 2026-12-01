@@ -26,7 +26,7 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- ExercisePlanner` (obstoječi testi morajo uspeti nespremenjeni); ročno v `npm run dev` odpri obrazec Add exercise
 
-- [ ] **5. Komponentni testi filtrov** – zoženje seznama po iskanju in filtrih, prazen rezultat, »Clear filters«, izbrana vaja ostane v seznamu, možnosti so edinstvene in razvrščene, število klicev `fetch` se ne poveča.
+- [x] **5. Komponentni testi filtrov** – zoženje seznama po iskanju in filtrih, prazen rezultat, »Clear filters«, izbrana vaja ostane v seznamu, možnosti so edinstvene in razvrščene, število klicev `fetch` se ne poveča.
   - Datoteke: `frontend/src/components/ExercisePlanner.test.tsx` (samo dodani novi testi)
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- ExercisePlanner`
