@@ -22,7 +22,7 @@
 | F06 | Zagon treninga iz dneva programa in vpis dejansko izvedenih serij, ponovitev in teže | Član | **MVP** |
 | F07 | Zaključek treninga, shranitev zgodovine in osebnih opomb | Član | **MVP** |
 | F08 | Graf napredka po vaji (največja zabeležena teža na trening) | Član; povezani trener – vpogled | **MVP** |
-| F09 | Pregled tedenske pogostosti in skupnega števila treningov | Član | Predvideno |
+| F09 | Pregled tedenske pogostosti in skupnega števila treningov | Član | Implementirano po MVP ([specifikacija 001](specs/001-tedenska-pogostost/spec.md)) |
 | F10 | Osebni cilji (npr. število treningov na teden) in status doseganja | Član | Predvideno |
 | F11 | Predloge programov za ponovno uporabo | Trener | Predvideno |
 | F12 | Opombe trenerja pri dodeljenem programu | Trener, povezani član | Predvideno |

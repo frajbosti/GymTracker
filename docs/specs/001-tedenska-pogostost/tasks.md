@@ -40,16 +40,16 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Datoteke: `frontend/src/components/Workspace.tsx`
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend`; ročno v `npm run dev` odpri stran Progress
-  - Opomba: testi uspejo; ročni pregled strani še ni opravljen.
+  - [x] Ročni pregled: uporabnik je stran Progress preveril v brskalniku ([prazno stanje](../../agentno/training-summary-prazno.png), [podatki](../../agentno/training-summary-podatki.png)).
 
 ## Zaključek
 
-- [ ] **8. Dokumentacija** – F09 ni več le »Predvideno«; v tabelo API dodamo `GET /api/progress/summary`.
+- [x] **8. Dokumentacija** – F09 ni več le »Predvideno«; v tabelo API dodamo `GET /api/progress/summary`.
   - Datoteke: `docs/02-funkcionalnosti-in-obseg.md`, `docs/04-arhitektura-in-tehnoloski-sklad.md`
   - Skill: ni potreben
   - Preverjanje: pregled sprememb v obeh dokumentih
 
-- [ ] **9. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
+- [x] **9. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
   - Datoteke: brez novih sprememb (razen popravkov napak)
   - Skill: ni potreben
   - Preverjanje:

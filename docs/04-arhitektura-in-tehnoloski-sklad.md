@@ -26,6 +26,7 @@ Frontend pošilja zahtevke v obliki JSON prek HTTP (v produkciji HTTPS). Backend
 | `POST /api/workout-sessions/:id/complete` | Zaključi trening | Lastnik treninga |
 | `GET /api/workout-sessions` | Zgodovina treningov | Član zase; trener le povezani člani |
 | `GET /api/progress?exerciseId=...` | Največja teža po datumu in vaji | Član zase; trener le povezani člani |
+| `GET /api/progress/summary` | Skupno število zaključenih treningov in število po tednih za zadnjih 8 tednov | Član in trener, vsak samo zase |
 
 Vmesnik za zgodovino in napredek prejme identiteto prijavljenega uporabnika iz žetona; morebiten `memberId` v poizvedbi backend dovoli samo trenerju s potrjeno povezavo. Backend pri zaključevanju treninga preveri prisotnost vsaj ene serije in uporabi transakcijo za zagotovitev pravilnega shranjevanja podatkov.
 
