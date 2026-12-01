@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm test:*)",
+      "Bash(npm run test:*)"
+    ],
+    "ask": [
+      "Edit(./backend/prisma/schema.prisma)",
+      "Edit(./backend/prisma/migrations/**)",
+      "Edit(./.github/workflows/**)",
+      "Edit(./docker-compose.yml)",
+      "Edit(./backend/Dockerfile)",
+      "Edit(./biome.json)",
+      "Edit(./package.json)",
+      "Edit(./frontend/package.json)",
+      "Edit(./backend/package.json)",
+      "Bash(npm install:*)",
+      "Bash(git commit:*)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(./Pomembni podatki.txt)",
+      "Edit(./**/.env)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.mcp.json)",
+      "Bash(rm -rf:*)",
+      "Bash(rm -r:*)",
+      "Bash(Remove-Item:*)",
+      "Bash(git push:*)",
+      "Bash(git reset --hard:*)",
+      "Bash(git clean:*)",
+      "Bash(npm publish:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          { "type": "command", "command": "node .claude/hooks/lint-changed.mjs", "shell": "powershell" }
+        ]
+      }
+    ]
+  }
+}

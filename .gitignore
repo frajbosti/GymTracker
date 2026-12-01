@@ -156,3 +156,4 @@ vite.config.ts.timestamp-*
 /*.png
 /*.zip
 /frontend-dist/
+/.claude/settings.local.json
