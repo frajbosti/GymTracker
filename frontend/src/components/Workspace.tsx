@@ -3,6 +3,7 @@ import type { AuthClient, User } from '../api/auth';
 import History from './History';
 const MemberResults = lazy(() => import('./MemberResults'));
 const PersonalProgress = lazy(() => import('./PersonalProgress'));
+import TrainingSummary from './TrainingSummary';
 import Workout from './Workout';
 import Programs from './Programs';
 import TrainerInvitations from './TrainerInvitations';
@@ -53,7 +54,7 @@ export default function Workspace({ client, hash, onLogout }: { client: AuthClie
     {!user ? error ? <><PageHeading title="Unable to load account"/><p role="alert" className="field-error">{error}</p><Button onClick={() => setAttempt(current => current + 1)}>Try again</Button></> : <p role="status">Loading your account…</p>
       : !page || !permitted ? <><PageHeading title="Access denied"/><div className="panel"><EmptyState title="This page is not available for your role" action={<a className="button button-primary" href="#account">Return to overview</a>}>Choose a page from your workspace navigation.</EmptyState></div></>
       : page.id === 'members' ? <Suspense fallback={<p role="status">Loading member results…</p>}><MemberResults client={client} hash={hash}/></Suspense>
-      : page.id === 'progress' ? <Suspense fallback={<p role="status">Loading progress…</p>}><PersonalProgress client={client}/></Suspense>
+      : page.id === 'progress' ? <Suspense fallback={<p role="status">Loading progress…</p>}><PersonalProgress client={client}/><TrainingSummary client={client}/></Suspense>
       : page.id === 'history' ? <History client={client} sessionId={historyRoute.test(hash) ? hash.slice('#history/'.length) : undefined}/>
       : page.id === 'workout' ? <Workout client={client} sessionId={workoutRoute.test(hash) ? hash.slice('#workout/'.length) : undefined}/>
       : page.id === 'invitations' ? user.role === 'MEMBER' ? <InvitationInbox client={client}/> : <TrainerInvitations client={client}/>

@@ -147,3 +147,13 @@ vite.config.ts.timestamp-*
 
 # Turbo Repo
 .turbo
+
+# Lokalne datoteke (zapiski za zagovor, posnetki, gesla) - ne gredo na GitHub
+/Pomembni podatki.txt
+/oddaja-*.txt*
+/zagovor-*.md
+/hitri-zagon.md
+/*.png
+/*.zip
+/frontend-dist/
+/.claude/settings.local.json
