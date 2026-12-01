@@ -2,6 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'rea
 import type { AuthClient } from '../api/auth';
 import { createExercisesApi } from '../api/exercises';
 import type { CatalogExercise, ExerciseTargets, PlannedExercise, ProgramDay } from '../api/programs';
+import { filterExercises, filterOptions } from '../data/exercise-filters';
 import { Button, EmptyState, PageHeading } from './ui';
 
 function TargetsForm({ entry, catalog, pending, onSave, onCancel }: {
@@ -14,6 +15,12 @@ function TargetsForm({ entry, catalog, pending, onSave, onCancel }: {
   const [reps, setReps] = useState(String(entry?.targetReps ?? 8));
   const [weight, setWeight] = useState(entry?.targetWeightKg ?? '');
   const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+  const [muscleGroup, setMuscleGroup] = useState('');
+  const [equipment, setEquipment] = useState('');
+  const matches = filterExercises(catalog, { search, muscleGroup, equipment });
+  // The selected exercise stays in the list even when it does not match, so the selection never disappears silently.
+  const shown = catalog.filter(item => item.id === exerciseId || matches.includes(item));
   function submit(event: FormEvent) {
     event.preventDefault(); if (pending) return;
     if (!exerciseId || (!catalog.some(item => item.id === exerciseId) && entry?.exerciseId !== exerciseId)) { setError('Choose an exercise from the catalog.'); return; }
@@ -27,7 +34,14 @@ function TargetsForm({ entry, catalog, pending, onSave, onCancel }: {
   return <form className="panel program-editor" aria-label="Exercise targets" noValidate onSubmit={submit} aria-busy={pending}>
     <h2>{entry ? 'Edit exercise' : 'Add exercise'}</h2>
     <fieldset disabled={pending}>
-      <div className="registration-field"><label htmlFor={`${id}-exercise`}>Exercise</label><select id={`${id}-exercise`} required value={exerciseId} onChange={event => { setExerciseId(event.target.value); setError(''); }}><option value="">Choose an exercise</option>{inactive && <option value={entry.exerciseId}>{entry.exercise.name} (no longer in catalog)</option>}{catalog.map(item => <option value={item.id} key={item.id}>{item.name} · {item.muscleGroup} · {item.equipment}</option>)}</select></div>
+      <div className="target-fields">
+        <div className="registration-field"><label htmlFor={`${id}-search`}>Search</label><input id={`${id}-search`} type="search" maxLength={50} value={search} onChange={event => setSearch(event.target.value)}/></div>
+        <div className="registration-field"><label htmlFor={`${id}-group`}>Muscle group</label><select id={`${id}-group`} value={muscleGroup} onChange={event => setMuscleGroup(event.target.value)}><option value="">All</option>{filterOptions(catalog, 'muscleGroup').map(value => <option value={value} key={value}>{value}</option>)}</select></div>
+        <div className="registration-field"><label htmlFor={`${id}-equipment`}>Equipment</label><select id={`${id}-equipment`} value={equipment} onChange={event => setEquipment(event.target.value)}><option value="">All</option>{filterOptions(catalog, 'equipment').map(value => <option value={value} key={value}>{value}</option>)}</select></div>
+      </div>
+      <div className="editor-actions"><Button type="button" onClick={() => { setSearch(''); setMuscleGroup(''); setEquipment(''); }}>Clear filters</Button></div>
+      {!matches.length && <p className="notice">No exercises match the filters</p>}
+      <div className="registration-field"><label htmlFor={`${id}-exercise`}>Exercise</label><select id={`${id}-exercise`} required value={exerciseId} onChange={event => { setExerciseId(event.target.value); setError(''); }}><option value="">Choose an exercise</option>{inactive && <option value={entry.exerciseId}>{entry.exercise.name} (no longer in catalog)</option>}{shown.map(item => <option value={item.id} key={item.id}>{item.name} · {item.muscleGroup} · {item.equipment}</option>)}</select></div>
       <div className="target-fields">
         <div className="registration-field"><label htmlFor={`${id}-sets`}>Target sets</label><input id={`${id}-sets`} type="number" min={1} max={2147483647} step={1} required value={sets} onChange={event => setSets(event.target.value)}/></div>
         <div className="registration-field"><label htmlFor={`${id}-reps`}>Target reps</label><input id={`${id}-reps`} type="number" min={1} max={2147483647} step={1} required value={reps} onChange={event => setReps(event.target.value)}/></div>

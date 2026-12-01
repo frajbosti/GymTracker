@@ -16,7 +16,7 @@ Frontend pošilja zahtevke v obliki JSON prek HTTP (v produkciji HTTPS). Backend
 |---|---|---|
 | `POST /api/auth/register` | Registracija člana | Javno |
 | `POST /api/auth/login` | Prijava | Javno |
-| `GET /api/exercises` | Katalog vaj | Prijavljen uporabnik |
+| `GET /api/exercises` | Katalog aktivnih vaj; neobvezni parametri `search` (ime, največ 50 znakov), `muscleGroup` in `equipment` | Prijavljen uporabnik |
 | `POST /api/trainer-links` | Povabilo člana | Trener |
 | `PATCH /api/trainer-links/:id` | Sprejem/zavrnitev povabila | Povabljeni član |
 | `POST /api/programs` | Ustvari program z dnevi in vajami | Član, trener |

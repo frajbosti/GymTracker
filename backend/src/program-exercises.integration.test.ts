@@ -173,3 +173,78 @@ describe('exercise catalog and planning (US-09)', () => {
     expect((await list(path)).body.exercises).toHaveLength(1);
   });
 });
+
+describe('exercise catalog search and filters (US-18)', () => {
+  const tag = randomUUID().replaceAll('-', '').slice(0, 12);
+  const fixtures = [
+    { key: 'bench', name: `${tag} Bench Press`, muscleGroup: `Chest-${tag}`, equipment: `Barbell-${tag}`, isActive: true },
+    { key: 'fly', name: `${tag} Cable Fly`, muscleGroup: `Chest-${tag}`, equipment: `Cable-${tag}`, isActive: true },
+    { key: 'squat', name: `${tag} Squat`, muscleGroup: `Legs-${tag}`, equipment: `Barbell-${tag}`, isActive: true },
+    { key: 'old', name: `${tag} Old Press`, muscleGroup: `Chest-${tag}`, equipment: `Barbell-${tag}`, isActive: false },
+  ];
+  const id: Record<string, string> = {};
+  beforeAll(async () => {
+    for (const { key, ...data } of fixtures) {
+      const row = await prisma.exercise.create({ data }); exercises.push(row.id); id[key] = row.id;
+    }
+  });
+  const catalog = (query: Record<string, string | undefined> = {}, caller = member) => request(app).get('/api/exercises').query(query).set('Authorization', bearer(caller));
+  const ids = (response: { body: { exercises: { id: string }[] } }) => response.body.exercises.map(item => item.id);
+
+  it('returns every active exercise without parameters, ordered by name', async () => {
+    const response = await catalog();
+    expect(response.status).toBe(200);
+    expect(ids(response).filter(entry => Object.values(id).includes(entry))).toEqual([id.bench, id.fly, id.squat]);
+  });
+  it('searches the name case-insensitively', async () => {
+    expect(ids(await catalog({ search: tag.toUpperCase() }))).toEqual([id.bench, id.fly, id.squat]);
+    expect(ids(await catalog({ search: `${tag.toUpperCase()} bench` }))).toEqual([id.bench]);
+    expect(ids(await catalog({ search: `${tag} CABLE` }))).toEqual([id.fly]);
+  });
+  it('filters by the exact muscle group or equipment', async () => {
+    expect(ids(await catalog({ muscleGroup: `Chest-${tag}` }))).toEqual([id.bench, id.fly]);
+    expect(ids(await catalog({ equipment: `Barbell-${tag}` }))).toEqual([id.bench, id.squat]);
+    expect(ids(await catalog({ muscleGroup: `chest-${tag}` }))).toEqual([]);
+    expect(ids(await catalog({ muscleGroup: `Chest-${tag.slice(0, 6)}` }))).toEqual([]);
+  });
+  it('combines search, muscle group and equipment', async () => {
+    expect(ids(await catalog({ muscleGroup: `Chest-${tag}`, equipment: `Barbell-${tag}` }))).toEqual([id.bench]);
+    expect(ids(await catalog({ search: tag, muscleGroup: `Legs-${tag}` }))).toEqual([id.squat]);
+    expect(ids(await catalog({ search: 'fly', muscleGroup: `Chest-${tag}`, equipment: `Cable-${tag}` }))).toEqual([id.fly]);
+    expect(ids(await catalog({ search: `${tag} squat`, muscleGroup: `Chest-${tag}` }))).toEqual([]);
+  });
+  it('never returns inactive exercises, even when the filters match them', async () => {
+    for (const query of [{ search: 'old press' }, { search: tag }, { muscleGroup: `Chest-${tag}` }, { equipment: `Barbell-${tag}` }]) {
+      expect(ids(await catalog(query))).not.toContain(id.old);
+    }
+  });
+  it('returns an empty list when nothing matches', async () => {
+    for (const query of [{ search: `${tag} nothing` }, { muscleGroup: `Nothing-${tag}` }, { equipment: `Nothing-${tag}` }]) {
+      const response = await catalog(query);
+      expect(response.status).toBe(200); expect(response.body).toEqual({ exercises: [] });
+    }
+  });
+  it('treats % and _ in the search as literal characters', async () => {
+    expect((await catalog({ search: `${tag}%` })).body).toEqual({ exercises: [] });
+    expect((await catalog({ search: `${tag}_` })).body).toEqual({ exercises: [] });
+    expect((await catalog({ search: '%' })).body.exercises.every((item: { name: string }) => item.name.includes('%'))).toBe(true);
+  });
+  it('accepts a search of 50 characters and rejects 51', async () => {
+    expect((await catalog({ search: 'a'.repeat(50) })).status).toBe(200);
+    expect((await catalog({ search: 'a'.repeat(51) })).status).toBe(400);
+  });
+  it('rejects unknown and repeated parameters with 400', async () => {
+    for (const path of ['/api/exercises?name=press', '/api/exercises?isActive=false', '/api/exercises?search=a&search=b', '/api/exercises?muscleGroup=a&muscleGroup=b', '/api/exercises?equipment[]=a']) {
+      const response = await request(app).get(path).set('Authorization', bearer(member));
+      expect(response.status).toBe(400); expect(response.body).toEqual({ error: 'Invalid catalog filters' });
+    }
+    expect((await catalog({ unknown: tag, search: tag })).status).toBe(400);
+  });
+  it('requires authentication even when filters are supplied', async () => {
+    expect((await request(app).get('/api/exercises').query({ search: tag })).status).toBe(401);
+    expect((await request(app).get('/api/exercises').query({ unknown: 'x' })).status).toBe(401);
+  });
+  it.each(['TRAINER', 'ADMIN'])('lets %s search and filter the catalog', async role => {
+    expect(ids(await catalog({ search: tag, equipment: `Cable-${tag}` }, role === 'TRAINER' ? trainer : admin))).toEqual([id.fly]);
+  });
+});

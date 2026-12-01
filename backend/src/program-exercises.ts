@@ -17,9 +17,18 @@ const changes = targets.partial().refine(value => Object.keys(value).length > 0,
 const order = z.strictObject({ exerciseIds: z.array(z.uuid()).refine(ids => new Set(ids).size === ids.length, 'Duplicate exercise entry IDs') });
 const exerciseFields = { id: true, name: true, muscleGroup: true, equipment: true, isActive: true } as const;
 export const plannedExerciseInclude = { exercise: { select: exerciseFields } };
+const catalogFilters = z.strictObject({ search: z.string().max(50).optional(), muscleGroup: z.string().optional(), equipment: z.string().optional() });
 export const exerciseCatalogRouter = Router();
-exerciseCatalogRouter.get('/', async (_req, res) => {
-  const exercises = await prisma.exercise.findMany({ where: { isActive: true }, select: exerciseFields, orderBy: [{ name: 'asc' }, { id: 'asc' }] });
+exerciseCatalogRouter.get('/', async (req, res) => {
+  const filters = catalogFilters.safeParse(req.query);
+  if (!filters.success) throw new HttpError(400, 'Invalid catalog filters');
+  const { search, muscleGroup, equipment } = filters.data;
+  // Prisma does not escape LIKE wildcards, so '%' and '_' would otherwise match any text.
+  const name = search ? { contains: search.replace(/[\\%_]/g, '\\$&'), mode: 'insensitive' as const } : undefined;
+  const exercises = await prisma.exercise.findMany({
+    where: { isActive: true, name, muscleGroup, equipment },
+    select: exerciseFields, orderBy: [{ name: 'asc' }, { id: 'asc' }],
+  });
   res.json({ exercises });
 });
 
