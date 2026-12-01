@@ -16,7 +16,7 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Frontend
 
-- [ ] **3. Čista logika filtrov** – `filterExercises(catalog, filters)` (iskanje po imenu brez razlike med velikimi in malimi črkami, natančno ujemanje skupine in opreme) in `filterOptions(catalog, field)` (edinstvene vrednosti, razvrščene po abecedi). Enotski test pokrije iskanje, oba filtra, kombinacijo in možnosti.
+- [x] **3. Čista logika filtrov** – `filterExercises(catalog, filters)` (iskanje po imenu brez razlike med velikimi in malimi črkami, natančno ujemanje skupine in opreme) in `filterOptions(catalog, field)` (edinstvene vrednosti, razvrščene po abecedi). Enotski test pokrije iskanje, oba filtra, kombinacijo in možnosti.
   - Datoteke: `frontend/src/data/exercise-filters.ts`, `frontend/src/data/exercise-filters.test.ts`
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- exercise-filters`
