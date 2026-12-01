@@ -21,7 +21,7 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- exercise-filters`
 
-- [ ] **4. Filtri v obrazcu Add exercise** – v `TargetsForm` polje »Search« (`maxLength` 50), spustna seznama »Muscle group« in »Equipment« s privzeto možnostjo »All«, gumb »Clear filters« in sporočilo »No exercises match the filters« (navaden `<p className="notice">`, brez `role="alert"`). Izbrana vaja ostane v seznamu, tudi če ne ustreza filtrom; preverjanje ob shranjevanju še naprej uporablja celoten katalog. Novih zahtevkov in novega CSS ni.
+- [x] **4. Filtri v obrazcu Add exercise** – v `TargetsForm` polje »Search« (`maxLength` 50), spustna seznama »Muscle group« in »Equipment« s privzeto možnostjo »All«, gumb »Clear filters« in sporočilo »No exercises match the filters« (navaden `<p className="notice">`, brez `role="alert"`). Izbrana vaja ostane v seznamu, tudi če ne ustreza filtrom; preverjanje ob shranjevanju še naprej uporablja celoten katalog. Novih zahtevkov in novega CSS ni.
   - Datoteke: `frontend/src/components/ExercisePlanner.tsx`
   - Skill: `nova-komponenta`
   - Preverjanje: `npm test -w frontend -- ExercisePlanner` (obstoječi testi morajo uspeti nespremenjeni); ročno v `npm run dev` odpri obrazec Add exercise
