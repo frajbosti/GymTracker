@@ -4,12 +4,12 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Backend
 
-- [ ] **1. Filtri v `GET /api/exercises`** – Zod `strictObject` za `search` (največ 50 znakov), `muscleGroup` in `equipment`; poizvedba z `contains` (`mode: 'insensitive'`), natančnim ujemanjem obeh filtrov in vedno `isActive: true`. Integracijski testi: brez parametrov (kot doslej), `search` brez razlike med velikimi in malimi črkami, `muscleGroup`, `equipment`, kombinacija, neaktivna vaja se ne vrne, prazen rezultat `{ "exercises": [] }`. Testne vaje imajo naključne, edinstvene vrednosti.
+- [x] **1. Filtri v `GET /api/exercises`** – Zod `strictObject` za `search` (največ 50 znakov), `muscleGroup` in `equipment`; poizvedba z `contains` (`mode: 'insensitive'`), natančnim ujemanjem obeh filtrov in vedno `isActive: true`. Integracijski testi: brez parametrov (kot doslej), `search` brez razlike med velikimi in malimi črkami, `muscleGroup`, `equipment`, kombinacija, neaktivna vaja se ne vrne, prazen rezultat `{ "exercises": [] }`. Testne vaje imajo naključne, edinstvene vrednosti.
   - Datoteke: `backend/src/program-exercises.ts`, `backend/src/program-exercises.integration.test.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run test:integration -w backend -- program-exercises`
 
-- [ ] **2. Testi neveljavnega vhoda in dostopa** – 400 za neznan parameter, `search` z 51 znaki in podvojen parameter; 401 brez prijave; `search=%` ne vrne vseh vaj. Če zadnji test pade, popravimo izogibanje znakov `%` in `_` v `program-exercises.ts`.
+- [x] **2. Testi neveljavnega vhoda in dostopa** – 400 za neznan parameter, `search` z 51 znaki in podvojen parameter; 401 brez prijave; `search=%` ne vrne vseh vaj. Če zadnji test pade, popravimo izogibanje znakov `%` in `_` v `program-exercises.ts`.
   - Datoteke: `backend/src/program-exercises.integration.test.ts` (po potrebi `backend/src/program-exercises.ts`)
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run test:integration -w backend -- program-exercises`
