@@ -16,7 +16,7 @@
 |---|---|---|---|
 | F01 | Registracija, prijava, odjava in prikaz vsebine glede na vlogo | Vse | **MVP** |
 | F02 | Povabilo člana in sprejem/zavrnitev povezave s trenerjem | Član, trener | **MVP** |
-| F03 | Iskanje in filtriranje vaj po mišični skupini ter opremi | Član, trener | Predvideno |
+| F03 | Iskanje in filtriranje vaj po mišični skupini ter opremi | Član, trener | Implementirano po MVP ([specifikacija 002](specs/002-filtriranje-vaj/spec.md)) |
 | F04 | Sestavljanje programa z dnevi, vrstnim redom vaj in ciljnimi serijami/ponovitvami | Član, trener | **MVP** |
 | F05 | Dodelitev trenerjevega programa povezanemu članu | Trener | **MVP** |
 | F06 | Zagon treninga iz dneva programa in vpis dejansko izvedenih serij, ponovitev in teže | Član | **MVP** |

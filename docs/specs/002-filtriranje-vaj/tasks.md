@@ -33,12 +33,12 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Zaključek
 
-- [ ] **6. Dokumentacija** – F03 ni več le »Predvideno«; vrstica `GET /api/exercises` v tabeli API omeni parametre `search`, `muscleGroup` in `equipment`.
+- [x] **6. Dokumentacija** – F03 ni več le »Predvideno«; vrstica `GET /api/exercises` v tabeli API omeni parametre `search`, `muscleGroup` in `equipment`.
   - Datoteke: `docs/02-funkcionalnosti-in-obseg.md`, `docs/04-arhitektura-in-tehnoloski-sklad.md`
   - Skill: ni potreben
   - Preverjanje: pregled sprememb v obeh dokumentih
 
-- [ ] **7. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
+- [x] **7. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
   - Datoteke: brez novih sprememb (razen popravkov napak)
   - Skill: ni potreben
   - Preverjanje:
