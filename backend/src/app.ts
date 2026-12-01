@@ -4,6 +4,7 @@ import { HttpError, requireRoles } from './permissions.js';
 import { createAuthRouter, requireAuthentication } from './auth.js';
 import { exerciseCatalogRouter } from './program-exercises.js';
 import { progressRouter } from './progress.js';
+import { progressSummaryRouter } from './progress-summary.js';
 import { programsRouter } from './programs.js';
 import { workoutsRouter } from './workouts.js';
 import { trainerLinksRouter } from './trainer-links.js';
@@ -35,6 +36,8 @@ export function createApp(frontendOrigin: string, jwtSecret: string, secureCooki
   app.use('/api/assignments', assignmentsRouter);
   app.use('/api/trainer-links', trainerLinksRouter);
   app.use('/api/programs', programsRouter);
+  // Must precede progressRouter, whose '/:exerciseId' would otherwise capture 'summary'.
+  app.use('/api/progress/summary', progressSummaryRouter);
   app.use('/api/progress', progressRouter);
   app.use('/api/workout-sessions', workoutsRouter);
   app.use('/api/exercises', requireAuthentication(jwtSecret), exerciseCatalogRouter);

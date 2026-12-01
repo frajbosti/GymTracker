@@ -4,22 +4,22 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Backend
 
-- [ ] **1. Izračun tednov** – funkcija `weekStarts(now)` vrne 8 ponedeljkov (UTC, `YYYY-MM-DD`) od najstarejšega do tekočega; enotski test pokrije nedeljo 23:59:59.999, ponedeljek 00:00 in prehod leta.
+- [x] **1. Izračun tednov** – funkcija `weekStarts(now)` vrne 8 ponedeljkov (UTC, `YYYY-MM-DD`) od najstarejšega do tekočega; enotski test pokrije nedeljo 23:59:59.999, ponedeljek 00:00 in prehod leta.
   - Datoteke: `backend/src/training-weeks.ts`, `backend/src/training-weeks.test.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm test -w backend -- training-weeks`
 
-- [ ] **2. Končna točka `GET /api/progress/summary`** – router vrne `totalCompleted` in 8 tednov (plan, točki 2 in 3); registriran je pred `/api/progress`. Prvi integracijski test preveri uporabnika brez treningov: 200, `totalCompleted: 0`, 8 tednov s `count: 0`.
+- [x] **2. Končna točka `GET /api/progress/summary`** – router vrne `totalCompleted` in 8 tednov (plan, točki 2 in 3); registriran je pred `/api/progress`. Prvi integracijski test preveri uporabnika brez treningov: 200, `totalCompleted: 0`, 8 tednov s `count: 0`.
   - Datoteke: `backend/src/progress-summary.ts`, `backend/src/app.ts`, `backend/src/progress-summary.integration.test.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run test:integration -w backend -- progress-summary`
 
-- [ ] **3. Testi štetja** – samo `COMPLETED`; teden po `finished_at`; meje tednov; tedni brez treningov imajo 0; starejši trening in trening brez `finished_at` štejeta le v skupno število.
+- [x] **3. Testi štetja** – samo `COMPLETED`; teden po `finished_at`; meje tednov; tedni brez treningov imajo 0; starejši trening in trening brez `finished_at` štejeta le v skupno število.
   - Datoteke: `backend/src/progress-summary.integration.test.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run test:integration -w backend -- progress-summary`
 
-- [ ] **4. Testi dostopa** – samo lastni treningi (tudi trener s povezanim članom), 401 brez prijave, 403 za `ADMIN`, 400 ob query parametru.
+- [x] **4. Testi dostopa** – samo lastni treningi (tudi trener s povezanim članom), 401 brez prijave, 403 za `ADMIN`, 400 ob query parametru.
   - Datoteke: `backend/src/progress-summary.integration.test.ts`
   - Skill: `nova-api-koncna-tocka`
   - Preverjanje: `npm run test:integration -w backend -- progress-summary`
