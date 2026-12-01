@@ -56,6 +56,7 @@ Posamezen workspace: dodaj `-w frontend` ali `-w backend` (npr. `npm test -w fro
 - Testi so ob kodi: `*.test.ts(x)` = enotski/komponentni (brez baze), `*.integration.test.ts` = backend z bazo (Supertest).
 - Besedilo v uporabniškem vmesniku je v angleščini (kot obstoječa aplikacija); dokumentacija v `docs/` je v slovenščini.
 - Dela naj bodo majhna: spremeni samo tisto, kar zahteva naloga. Ne dodajaj novih knjižnic brez potrditve.
+- Izberi najpreprostejšo rešitev, ki izpolni spec; brez transakcij in optimizacij, ki jih spec ne zahteva.
 
 ## Pravilo pred oddajo spremembe
 
