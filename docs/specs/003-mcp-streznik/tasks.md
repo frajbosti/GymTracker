@@ -21,12 +21,12 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Skill: ni potreben
   - Preverjanje: `npm test -w mcp-server -- client`; `npm run typecheck -w mcp-server`
 
-- [ ] **4. Orodji za branje** – `isci_vaje` (`search` največ 50 znakov, `muscleGroup`, `equipment`; `GET /api/exercises` samo s podanimi parametri; brez zadetkov »No exercises found«) in `povzetek_treningov` (`z.strictObject({})`; `GET /api/progress/summary`; odgovor v celoti). Vhod preveri Zod; napaka API postane `isError: true`. Testi: URL z in brez parametrov, prazen seznam, 400 postane `isError`, 51 znakov v `search` zavrne Zod brez klica `fetch`, klic povzetka.
+- [x] **4. Orodji za branje** – `isci_vaje` (`search` največ 50 znakov, `muscleGroup`, `equipment`; `GET /api/exercises` samo s podanimi parametri; brez zadetkov »No exercises found«) in `povzetek_treningov` (`z.strictObject({})`; `GET /api/progress/summary`; odgovor v celoti). Vhod preveri Zod; napaka API postane `isError: true`. Testi: URL z in brez parametrov, prazen seznam, 400 postane `isError`, 51 znakov v `search` zavrne Zod brez klica `fetch`, klic povzetka.
   - Datoteke: `mcp-server/src/tools.ts`, `mcp-server/src/tools.test.ts`
   - Skill: ni potreben
   - Preverjanje: `npm test -w mcp-server -- tools`; `npm run typecheck -w mcp-server`
 
-- [ ] **5. Orodje `ustvari_program`** – `z.strictObject` z `name` (1–200 znakov po `trim`) in neobveznim `description` (največ 5000); en sam `POST /api/programs`; odgovor `{ id, name, description }`. Neznana polja (npr. `days`) zavrne Zod. Opis orodja pove, da ustvari prazen program. Testi: pravilno telo klica (brez `description`, če ni podan), odgovor z `id`, prazno ali predolgo ime, neznano polje, 400 postane `isError`.
+- [x] **5. Orodje `ustvari_program`** – `z.strictObject` z `name` (1–200 znakov po `trim`) in neobveznim `description` (največ 5000); en sam `POST /api/programs`; odgovor `{ id, name, description }`. Neznana polja (npr. `days`) zavrne Zod. Opis orodja pove, da ustvari prazen program. Testi: pravilno telo klica (brez `description`, če ni podan), odgovor z `id`, prazno ali predolgo ime, neznano polje, 400 postane `isError`.
   - Datoteke: `mcp-server/src/tools.ts`, `mcp-server/src/tools.test.ts`
   - Skill: ni potreben
   - Preverjanje: `npm test -w mcp-server -- tools`; `npm run typecheck -w mcp-server`
