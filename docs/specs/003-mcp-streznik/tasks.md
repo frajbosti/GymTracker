@@ -16,7 +16,7 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Strežnik
 
-- [ ] **3. Odjemalec API** – `createApiClient({ baseUrl, email, password, fetch })`: leno `POST /api/auth/login`, žeton `accessToken` samo v pomnilniku (piškotek ignoriran), `get` in `post` z glavo `Authorization: Bearer`, ob 401 ena ponovna prijava in ponovitev. Napake postanejo razumna sporočila (400 s `fields`, 401 po ponovni prijavi, 403/404/409/5xx, omrežna napaka, odgovor brez JSON); sporočila ne vsebujejo gesla ali žetona. Testi z lažnim `fetch`: en login za več klicev, ponovna prijava ob 401, drugi 401, 400 z `fields`, omrežna napaka, odgovor brez JSON, brez skrivnosti v sporočilih.
+- [x] **3. Odjemalec API** – `createApiClient({ baseUrl, email, password, fetch })`: leno `POST /api/auth/login`, žeton `accessToken` samo v pomnilniku (piškotek ignoriran), `get` in `post` z glavo `Authorization: Bearer`, ob 401 ena ponovna prijava in ponovitev. Napake postanejo razumna sporočila (400 s `fields`, 401 po ponovni prijavi, 403/404/409/5xx, omrežna napaka, odgovor brez JSON); sporočila ne vsebujejo gesla ali žetona. Testi z lažnim `fetch`: en login za več klicev, ponovna prijava ob 401, drugi 401, 400 z `fields`, omrežna napaka, odgovor brez JSON, brez skrivnosti v sporočilih.
   - Datoteke: `mcp-server/src/client.ts`, `mcp-server/src/client.test.ts`
   - Skill: ni potreben
   - Preverjanje: `npm test -w mcp-server -- client`; `npm run typecheck -w mcp-server`
