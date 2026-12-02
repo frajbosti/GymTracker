@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["frontend/src/**", "backend/src/**", "backend/prisma/**/*.ts"]
+    "includes": ["frontend/src/**", "backend/src/**", "backend/prisma/**/*.ts", "mcp-server/src/**"]
   },
   "formatter": { "enabled": false },
   "css": { "parser": { "tailwindDirectives": true } },

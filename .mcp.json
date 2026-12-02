@@ -6,6 +6,16 @@
       "headers": {
         "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
+    },
+    "gymtracker": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--import", "tsx", "mcp-server/src/index.ts"],
+      "env": {
+        "GYMTRACKER_API_URL": "${GYMTRACKER_API_URL:-http://localhost:3000}",
+        "GYMTRACKER_EMAIL": "${GYMTRACKER_EMAIL}",
+        "GYMTRACKER_PASSWORD": "${GYMTRACKER_PASSWORD}"
+      }
     }
   }
 }

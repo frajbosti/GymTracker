@@ -66,6 +66,7 @@ jobs:
             backend/package.json
             backend/Dockerfile
             frontend/package.json
+            mcp-server/package.json
             package.json
             package-lock.json
 

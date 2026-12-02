@@ -30,6 +30,18 @@ Frontend pošilja zahtevke v obliki JSON prek HTTP (v produkciji HTTPS). Backend
 
 Vmesnik za zgodovino in napredek prejme identiteto prijavljenega uporabnika iz žetona; morebiten `memberId` v poizvedbi backend dovoli samo trenerju s potrjeno povezavo. Backend pri zaključevanju treninga preveri prisotnost vsaj ene serije in uporabi transakcijo za zagotovitev pravilnega shranjevanja podatkov.
 
+## MCP strežnik za agente
+
+Mapa `mcp-server/` vsebuje MCP strežnik (transport stdio), prek katerega agent (npr. Claude Code) uporablja podatke GymTracker. Strežnik **ne dostopa do baze**: kliče obstoječi REST API backenda in se vanj prijavi z ločenim računom `agent@gymtracker.local` (vloga `MEMBER`, `POST /api/auth/login`, žeton JWT samo v pomnilniku). Zato zanj veljajo enaka pravila prijave, vlog in lastništva kot za frontend, agent pa vidi in spreminja samo podatke svojega računa.
+
+| Orodje | Kliče | Vrsta |
+|---|---|---|
+| `isci_vaje` | `GET /api/exercises` (`search`, `muscleGroup`, `equipment`) | branje |
+| `povzetek_treningov` | `GET /api/progress/summary` | branje |
+| `ustvari_program` | `POST /api/programs` (samo prazen program) | pisanje |
+
+Strežnik izpostavlja tudi vir `gymtracker://podatkovni-model` (vsebina `docs/03-podatkovni-model.md`). Naslov API, e-pošta in geslo agenta so samo v okoljskih spremenljivkah (`GYMTRACKER_API_URL`, `GYMTRACKER_EMAIL`, `GYMTRACKER_PASSWORD`); strežnik je registriran v `.mcp.json`. Zagon in primer seje: [mcp-server/README.md](../mcp-server/README.md), specifikacija: [specs/003-mcp-streznik](specs/003-mcp-streznik/spec.md).
+
 ## Tehnološki sklad
 
 | Del | Tehnologija | Zakaj |
