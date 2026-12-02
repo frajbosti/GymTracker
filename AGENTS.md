@@ -1,7 +1,7 @@
 # AGENTS.md – navodila za kodirnega agenta (GymTracker)
 
 GymTracker je spletna aplikacija za načrtovanje treningov, beleženje serij in spremljanje napredka.
-Vloge: `MEMBER`, `TRAINER`, `ADMIN`. Monorepo z npm workspaces: `frontend` in `backend`.
+Vloge: `MEMBER`, `TRAINER`, `ADMIN`. Monorepo z npm workspaces: `frontend`, `backend` in `mcp-server`.
 
 ## Ukazi (iz korena repozitorija, Windows PowerShell)
 
@@ -19,6 +19,7 @@ Vloge: `MEMBER`, `TRAINER`, `ADMIN`. Monorepo z npm workspaces: `frontend` in `b
 | Build | `npm run build` |
 
 Posamezen workspace: dodaj `-w frontend` ali `-w backend` (npr. `npm test -w frontend`).
+- Agent v peskovniku nima omrežja: `npm install`/`npm ci` in ukaze z Dockerjem naj zažene uporabnik (agent napiše točen ukaz).
 
 ## Struktura projekta
 
@@ -32,6 +33,7 @@ Posamezen workspace: dodaj `-w frontend` ali `-w backend` (npr. `npm test -w fro
   - `permissions.ts` – preverjanje lastništva in povezave trener–član
   - `auth.ts` – JWT avtentikacija, `config.ts` – okoljske spremenljivke
 - `backend/prisma/` – `schema.prisma`, `migrations/`, `seed.ts`
+- `mcp-server/` – MCP strežnik (stdio, `@modelcontextprotocol/sdk`), kliče REST API kot račun agenta; navodila v `mcp-server/README.md`
 - `docs/` – dokumentacija (glej spodaj)
 - `.github/workflows/ci-cd.yml` – CI/CD (lint, build, test, deploy)
 
@@ -92,4 +94,6 @@ Opomba: `frontend/src/components/Workspace.test.tsx` je znano nestabilen (race c
 
 ## MCP
 
-V `.mcp.json` je nastavljen strežnik **GitHub** (branje issuejev, PR-jev in stanja CI). Žeton se bere iz okoljske spremenljivke `GITHUB_PERSONAL_ACCESS_TOKEN`.
+V `.mcp.json` sta nastavljena:
+- **github** – branje issuejev, PR-jev in stanja CI; žeton iz `GITHUB_PERSONAL_ACCESS_TOKEN`.
+- **gymtracker** – lasten strežnik (`mcp-server/`): orodja `isci_vaje`, `povzetek_treningov`, `ustvari_program` in vir `gymtracker://podatkovni-model`; prijava z `GYMTRACKER_EMAIL` in `GYMTRACKER_PASSWORD` (okoljski spremenljivki, nastavljeni s `setx`; VS Code je treba nato popolnoma znova zagnati).
