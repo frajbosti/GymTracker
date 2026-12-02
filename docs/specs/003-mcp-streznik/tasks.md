@@ -50,19 +50,19 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Dokumentacija in preizkus
 
-- [ ] **9. README, račun agenta in ročni preizkus** – `mcp-server/README.md`: zagon, tri okoljske spremenljivke (PowerShell `$env:…`, trajno `setx`), navodila za ročno registracijo računa `agent@gymtracker.local` v aplikaciji (geslo najmanj 12 znakov, vloga `MEMBER`, 409 = račun že obstaja; `seed.ts` se ne spreminja), seznam treh orodij in vira, opozorilo, naj se za razvoj uporablja lokalna baza, primer seje z vsaj dvema klicema (`isci_vaje`, `ustvari_program` ali `povzetek_treningov`). Nato ročni preizkus v Claude Code (račun agenta ustvari uporabnik) in zapis v `docs/agentno/mcp-streznik-preizkus.md` (vidna tri orodja, vsaj dva klica, rezultati, po potrebi posnetek zaslona).
+- [x] **9. README, račun agenta in ročni preizkus** – `mcp-server/README.md`: zagon, tri okoljske spremenljivke (PowerShell `$env:…`, trajno `setx`), navodila za ročno registracijo računa `agent@gymtracker.local` v aplikaciji (geslo najmanj 12 znakov, vloga `MEMBER`, 409 = račun že obstaja; `seed.ts` se ne spreminja), seznam treh orodij in vira, opozorilo, naj se za razvoj uporablja lokalna baza, primer seje z vsaj dvema klicema (`isci_vaje`, `ustvari_program` ali `povzetek_treningov`). Nato ročni preizkus v Claude Code (račun agenta ustvari uporabnik) in zapis v `docs/agentno/mcp-streznik-preizkus.md` (vidna tri orodja, vsaj dva klica, rezultati, po potrebi posnetek zaslona).
   - Datoteke: `mcp-server/README.md`, `docs/agentno/mcp-streznik-preizkus.md`
   - Skill: ni potreben
   - Preverjanje: ukazi iz README delujejo kot zapisano; `/mcp` pokaže tri orodja; v aplikaciji pod računom agenta je viden program, ki ga je ustvaril `ustvari_program`; v dokumentih ni gesla
 
-- [ ] **10. Arhitekturna dokumentacija** – v `docs/04-arhitektura-in-tehnoloski-sklad.md` kratka omemba, da MCP strežnik (`mcp-server/`) kliče obstoječi REST API prek računa agenta in ne dostopa do baze. ADR ni potreben.
+- [x] **10. Arhitekturna dokumentacija** – v `docs/04-arhitektura-in-tehnoloski-sklad.md` kratka omemba, da MCP strežnik (`mcp-server/`) kliče obstoječi REST API prek računa agenta in ne dostopa do baze. ADR ni potreben.
   - Datoteke: `docs/04-arhitektura-in-tehnoloski-sklad.md`
   - Skill: ni potreben
   - Preverjanje: pregled spremembe
 
 ## Zaključek
 
-- [ ] **11. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
+- [x] **11. Končno preverjanje** – vsi ukazi uspejo; napake popravimo in preverjanje ponovimo.
   - Datoteke: brez novih sprememb (razen popravkov napak)
   - Skill: ni potreben
   - Preverjanje:
