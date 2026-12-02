@@ -31,14 +31,14 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Skill: ni potreben
   - Preverjanje: `npm test -w mcp-server -- tools`; `npm run typecheck -w mcp-server`
 
-- [ ] **6. Vstopna točka in vir** – `index.ts`: preveri `GYMTRACKER_API_URL` (`z.url()`), `GYMTRACKER_EMAIL`, `GYMTRACKER_PASSWORD`; ob manjkajoči vrednosti izpiše napako na stderr in konča z izhodno kodo 1; ustvari `McpServer`, registrira tri orodja (branji z `readOnlyHint: true`) in vir `gymtracker://podatkovni-model` (`text/markdown`, vsebina `docs/03-podatkovni-model.md` prebrana ob zahtevi prek `import.meta.url`); poveže `StdioServerTransport`. Nobenega `console.log`.
+- [x] **6. Vstopna točka in vir** – `index.ts`: preveri `GYMTRACKER_API_URL` (`z.url()`), `GYMTRACKER_EMAIL`, `GYMTRACKER_PASSWORD`; ob manjkajoči vrednosti izpiše napako na stderr in konča z izhodno kodo 1; ustvari `McpServer`, registrira tri orodja (branji z `readOnlyHint: true`) in vir `gymtracker://podatkovni-model` (`text/markdown`, vsebina `docs/03-podatkovni-model.md` prebrana ob zahtevi prek `import.meta.url`); poveže `StdioServerTransport`. Nobenega `console.log`.
   - Datoteke: `mcp-server/src/index.ts`
   - Skill: ni potreben
   - Preverjanje: `npm run typecheck -w mcp-server`; `npm run build -w mcp-server`; zagon brez spremenljivk (`npm run start -w mcp-server`) izpiše jasno napako in konča; `grep` po `mcp-server/src` ne najde `console.log`
 
 ## Povezava in CI
 
-- [ ] **7. Registracija v `.mcp.json`** – strežnik `gymtracker` (`stdio`, `npx tsx mcp-server/src/index.ts`) z `env`: `GYMTRACKER_API_URL` (`${GYMTRACKER_API_URL:-http://localhost:3000}`), `GYMTRACKER_EMAIL` in `GYMTRACKER_PASSWORD` samo prek `${…}`; strežnik `github` ostane nespremenjen. Če `npx` na Windows ne deluje, uporabi `cmd /c npx …`. Odobreno: `.mcp.json`.
+- [x] **7. Registracija v `.mcp.json`** – strežnik `gymtracker` (`stdio`, `node --import tsx mcp-server/src/index.ts`, brez `npx`, da ni težav z ovojnico `cmd /c` na Windows) z `env`: `GYMTRACKER_API_URL` (`${GYMTRACKER_API_URL:-http://localhost:3000}`), `GYMTRACKER_EMAIL` in `GYMTRACKER_PASSWORD` samo prek `${…}`; strežnik `github` ostane nespremenjen. Če `npx` na Windows ne deluje, uporabi `cmd /c npx …`. Odobreno: `.mcp.json`.
   - Datoteke: `.mcp.json`
   - Skill: ni potreben
   - Preverjanje: JSON je veljaven (`Get-Content .mcp.json -Raw | ConvertFrom-Json`); v datoteki ni nobene dejanske skrivnosti; v Claude Code `/mcp` pokaže `gymtracker` kot povezan (po nalogi 9)

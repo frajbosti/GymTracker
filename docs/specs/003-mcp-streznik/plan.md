@@ -95,8 +95,8 @@ Sporočila nikoli ne vsebujejo gesla ali žetona.
 ```json
 "gymtracker": {
   "type": "stdio",
-  "command": "npx",
-  "args": ["tsx", "mcp-server/src/index.ts"],
+  "command": "node",
+  "args": ["--import", "tsx", "mcp-server/src/index.ts"],
   "env": {
     "GYMTRACKER_API_URL": "${GYMTRACKER_API_URL:-http://localhost:3000}",
     "GYMTRACKER_EMAIL": "${GYMTRACKER_EMAIL}",
@@ -167,7 +167,7 @@ Spremembi `Dockerfile` in `ci-cd.yml` sta minimalni (po ena vrstica) in odobreni
 | `backend/Dockerfile` kopira samo `frontend/package.json` in `backend/package.json`, zato bi `npm ci --workspace backend` v jobu `deploy` lahko zaradi novega delovnega prostora v `package-lock.json` padel; artefakt `backend-dist` prav tako vsebuje samo `frontend/package.json` | dodati `COPY mcp-server/package.json mcp-server/` v `Dockerfile` in `mcp-server/package.json` v seznam poti artefakta v `ci-cd.yml` (odobreno); pred oddajo v čisti mapi s kopijo samo datotek, ki jih kopira `Dockerfile` (`package.json`, `package-lock.json`, tri `package.json` delovnih prostorov, `backend/prisma`), zagnati `npm ci --workspace backend` (če je `docker build` na voljo, še ta). Namestitev samo backenda ne sme potegniti odvisnosti `mcp-server` v sliko |
 | SDK (`@modelcontextprotocol/sdk`) morda ne podpira nameščene različice `zod` 4 (`^4.6.7`) | po namestitvi preveriti `registerTool` z Zod shemo; če ne deluje, uporabimo različico SDK, ki podpira Zod 4, ne dodajamo druge knjižnice za sheme |
 | Pisanje na stdout pokvari protokol stdio | nobenega `console.log`; test, da `index.ts` ne uporablja stdout, ni nujen, a pregled kode in ročni preizkus to preverita |
-| `npx` v `.mcp.json` na Windows morda ni zagnan neposredno | če strežnik ne zazna, zamenjati z `"command": "cmd"`, `"args": ["/c", "npx", "tsx", …]`; sprememba ostane v `.mcp.json` |
+| `npx` v `.mcp.json` na Windows morda ni zagnan neposredno | uporabljamo `node --import tsx …` (`tsx` je nameščen v korenskem `node_modules`), zato `npx` ni potreben |
 | Poti v `.mcp.json` (`mcp-server/src/index.ts`) veljajo glede na delovno mapo Claude Code | Claude Code se zaganja iz korena repozitorija; README to navede |
 | `${GYMTRACKER_*}` ni nastavljen, zato `.mcp.json` strežnika ne naloži | `index.ts` jasno javi manjkajočo spremenljivko; README opisuje nastavitev pred zagonom |
 | Agent ustvari več praznih programov z enakim imenom | API podvojenih imen ne zavrača; v opisu orodja zapisano, da ustvari prazen program; uporabnik jih po potrebi izbriše v aplikaciji |
