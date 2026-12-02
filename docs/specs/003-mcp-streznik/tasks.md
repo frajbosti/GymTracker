@@ -43,7 +43,7 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
   - Skill: ni potreben
   - Preverjanje: JSON je veljaven (`Get-Content .mcp.json -Raw | ConvertFrom-Json`); v datoteki ni nobene dejanske skrivnosti; v Claude Code `/mcp` pokaže `gymtracker` kot povezan (po nalogi 9)
 
-- [ ] **8. Deploy ne pade zaradi novega delovnega prostora** – v `backend/Dockerfile` dodaj `COPY mcp-server/package.json mcp-server/` ob obstoječih `COPY` za `frontend` in `backend`; v `ci-cd.yml` (job `build`, korak »Shrani backend (dist + prisma)«) dodaj `mcp-server/package.json` na seznam poti. Nič drugega v obeh datotekah. Odobreno: `Dockerfile`, `ci-cd.yml`.
+- [x] **8. Deploy ne pade zaradi novega delovnega prostora** – v `backend/Dockerfile` dodaj `COPY mcp-server/package.json mcp-server/` ob obstoječih `COPY` za `frontend` in `backend`; v `ci-cd.yml` (job `build`, korak »Shrani backend (dist + prisma)«) dodaj `mcp-server/package.json` na seznam poti. Nič drugega v obeh datotekah. Odobreno: `Dockerfile`, `ci-cd.yml`.
   - Datoteke: `backend/Dockerfile`, `.github/workflows/ci-cd.yml`
   - Skill: ni potreben
   - Preverjanje: v čisti mapi s kopijo samo datotek, ki jih kopira `Dockerfile` (`package.json`, `package-lock.json`, `frontend/package.json`, `backend/package.json`, `mcp-server/package.json`, `backend/prisma`), uspe `npm ci --workspace backend` in se ne namesti `@modelcontextprotocol/sdk` (preveri z `npm ls`); če je na voljo Docker, še `docker build -f backend/Dockerfile` na takem paketu; pregled razlike obeh datotek (po ena vrstica)

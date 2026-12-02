@@ -11,6 +11,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 COPY frontend/package.json frontend/
 COPY backend/package.json backend/
+COPY mcp-server/package.json mcp-server/
 COPY backend/prisma backend/prisma
 
 # Namestimo samo odvisnosti backenda.
