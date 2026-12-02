@@ -4,12 +4,12 @@ Podlaga: [spec.md](spec.md), [plan.md](plan.md). Naloge izvajamo po vrsti. Ukazi
 
 ## Ogrodje
 
-- [ ] **1. Delovni prostor `mcp-server`** – nova mapa z `package.json` (`@gymtracker/mcp-server`, `"type": "module"`, skripte `start`, `build`, `typecheck`, `test`, `test:coverage`), `tsconfig.json` (kot backend), `vitest.config.ts`; `"mcp-server"` v `workspaces` korenskega `package.json`; odvisnosti: `@modelcontextprotocol/sdk` (nova), `zod`, `tsx`, `typescript`, `vitest`, `@vitest/coverage-v8`, `@types/node` (iste različice kot v `backend`); `npm install` posodobi `package-lock.json`. Preveri, da SDK deluje z nameščenim Zod 4; če ne, izberi različico SDK, ki ga podpira. Odobreno: `package.json`, `package-lock.json`.
+- [x] **1. Delovni prostor `mcp-server`** – nova mapa z `package.json` (`@gymtracker/mcp-server`, `"type": "module"`, skripte `start`, `build`, `typecheck`, `test`, `test:coverage`), `tsconfig.json` (kot backend), `vitest.config.ts`; `"mcp-server"` v `workspaces` korenskega `package.json`; odvisnosti: `@modelcontextprotocol/sdk` (nova), `zod`, `tsx`, `typescript`, `vitest`, `@vitest/coverage-v8`, `@types/node` (iste različice kot v `backend`); `npm install` posodobi `package-lock.json`. Preveri, da SDK deluje z nameščenim Zod 4; če ne, izberi različico SDK, ki ga podpira. Odobreno: `package.json`, `package-lock.json`.
   - Datoteke: `mcp-server/package.json`, `mcp-server/tsconfig.json`, `mcp-server/vitest.config.ts`, `package.json`, `package-lock.json`
   - Skill: ni potreben
   - Preverjanje: `npm ci` uspe; `npm run typecheck -w mcp-server` (po nalogi 2 z vsaj eno datoteko v `src/`); `npm ls @modelcontextprotocol/sdk zod`
 
-- [ ] **2. Lint za `mcp-server`** – v `files.includes` dodaj `"mcp-server/src/**"`. Odobreno: `biome.json`.
+- [x] **2. Lint za `mcp-server`** – v `files.includes` dodaj `"mcp-server/src/**"`. Odobreno: `biome.json`.
   - Datoteke: `biome.json`
   - Skill: ni potreben
   - Preverjanje: `npm run lint` uspe; z začasno napako v `mcp-server/src/` (nato odstranjeno) se lint res odzove
